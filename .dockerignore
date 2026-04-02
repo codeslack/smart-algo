@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Node / Frontend
+frontend/node_modules
+frontend/.next
+frontend/dist
+frontend/build
+
+# Logs
+*.log
+logs/
+*.out
+*.err
+
+# Tests & Coverage
+tests/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Docker
+Dockerfile.dev
+docker-compose.override.yml
+
+# Misc
+.env
+*.swp
+*.swo
+*.bak
+*.tmp

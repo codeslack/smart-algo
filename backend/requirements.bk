@@ -1,0 +1,33 @@
+# Core framework
+fastapi
+uvicorn[standard]
+
+sqlalchemy
+aiomysql
+pymysql
+alembic
+python-jose
+bcrypt
+cryptography
+pyotp
+pydantic
+pydantic-settings
+email-validator
+
+# WebSockets
+websockets==12.0
+
+# Prometheus metrics
+prometheus-client==0.20.0
+
+# HTTP client (for Shoonya API calls)
+httpx==0.27.0
+
+# Logging & utilities
+coloredlogs==15.0.1
+colorama==0.4.6
+
+
+# Testing
+pytest==8.1.1
+pytest-asyncio==0.23.6

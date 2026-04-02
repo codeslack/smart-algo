@@ -1,0 +1,42 @@
+# Core framework
+fastapi
+uvicorn[standard]
+
+# Database - SQLAlchemy 2.0 async + asyncpg
+SQLAlchemy
+asyncpg
+
+# Alembic for migrations
+alembic
+
+# Pydantic for schemas
+pydantic
+pydantic-settings
+email-validator
+python-multipart
+
+# OTP Generate
+pyotp
+
+# Optional: password hashing & security
+passlib[argon2]
+python-jose[cryptography]
+argon2-cffi
+
+# Redis connection
+redis
+
+# Optional: monitoring/logging
+prometheus-client
+
+# HTTP client
+httpx
+
+# Logging & utilities
+coloredlogs
+colorama
+
+
+# Testing
+pytest
+pytest-asyncio

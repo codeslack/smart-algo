@@ -1,0 +1,45 @@
+# --- Environments & Secrets ---
+.env
+.env.local
+.env.*.local
+*.env
+
+# --- Python (Backend) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+# Alembic migrations (Keep the versions, but ignore the cache)
+backend/alembic/versions/__pycache__/
+
+# --- Node/React (Frontend) ---
+node_modules/
+dist/
+build/
+.eslintcache
+.stylelintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.prettiercache
+
+# --- Docker ---
+# Usually we keep Dockerfiles, but ignore data volumes
+postgres_data/
+docker-compose.override.yml
+
+# --- IDEs & OS ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log

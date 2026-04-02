@@ -1,0 +1,99 @@
+# Smart Algo Environment Configuration
+
+# App settings
+APP_ENV=development
+APP_SECRET_KEY=appsecret
+APP_DEBUG=true
+DEFAULT_MODE=paper
+
+# JWT configuration
+JWT_SECRET=change_me
+JWT_ALGORITHM=HS256
+JWT_EXPIRES_MIN=480
+
+# Fernet encryption keys (comma-separated)
+FERNET_KEYS=WOM25XRGW6GPEK1fs_CK1uBpmMl2OCW1Uj64fj5v4Jo=,5eycygiX6dgNgPVfLJ2ed5A1EMPq0uRYOAq6tkmtDtw=,tdwN6bVQpL6fHRt6Q7BoaZ9M1S5VuMFCiMSF1mOEtIg=
+
+# Monitoring
+PROMETHEUS_PORT=9000
+HTTP_TIMEOUT_SEC=10
+
+# Retry configuration
+RETRY_MAX_ATTEMPTS=5
+RETRY_BASE_DELAY=2
+RETRY_BACKOFF=1.5
+
+# Valid brokers
+VALID_BROKERS=angel,mock,shoonya,upstox,zerodha
+
+# Database (PostgreSQL + asyncpg)
+DB_CONNECTION=pgsql # mysql:3306 or pgsql:5432
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=db_smartalgo_0001
+DB_USERNAME=laravue
+DB_PASSWORD=laravue123
+
+# DATABASE_URL="postgresql+asyncpg://laravue:laravue123@localhost:5432/db_shoonya_600"
+# DATABASE_URL="mysql+aiomysql://laravue:laravue123@localhost:3306/db_shoonya_600"
+
+# POSTGRES_HOST=db
+# POSTGRES_PORT=5432
+# POSTGRES_DB=db_smartalgo_0001
+# POSTGRES_USER=laravue
+# POSTGRES_PASSWORD=laravue123
+
+# DATABASE_URL=postgresql+asyncpg://laravue:laravue123@db:5432/db_smartalgo_0001
+
+
+
+# # Database
+# POSTGRES_USER=smartalgo
+# POSTGRES_PASSWORD=smartalgo
+# POSTGRES_DB=smartalgo
+# POSTGRES_HOST=db
+# POSTGRES_PORT=5432
+# DATABASE_URL=${DB_CONNECTION}://${DB_USERNAME}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_DATABASE}
+
+
+# Redis
+REDIS_URL=redis://localhost:6379/0
+
+# WebSocket limits
+MAX_SYMBOLS_PER_WEBSOCKET=1000
+MAX_WEBSOCKET_CONNECTIONS=3
+ENABLE_CONNECTION_POOLING=true
+
+# Logging
+LOG_TO_FILE=true
+LOG_LEVEL=INFO
+LOG_DIR=log
+LOG_FORMAT=[%(asctime)s] %(levelname)s in %(module)s: %(message)s
+LOG_RETENTION=14
+LOG_COLORS=true
+FORCE_COLOR=1
+
+# Session expiry (daily cutoff)
+SESSION_EXPIRY_TIME=03:00
+
+# Master contract cutoff time (IST)
+MASTER_CONTRACT_CUTOFF_TIME=08:00
+
+# CORS configuration
+CORS_ENABLED=true
+CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+CORS_ALLOWED_METHODS=GET,POST,DELETE,PUT,PATCH
+CORS_ALLOWED_HEADERS=Content-Type,Authorization,X-Requested-With
+CORS_ALLOW_CREDENTIALS=true
+
+
+# WEBSOCKET_HOST=127.0.0.1
+# WEBSOCKET_PORT=8765
+
+# # Shoonya User
+# SHOONYA_USER=FA106587
+# SHOONYA_PASSWORD="Worl7226#7"
+# SHOONYA_API_KEY=0b08a5eedbbd7bd02fc8cc306e21fc6d
+# SHOONYA_OTP_SECRET=7ZK2XI7RX7ZY43R5P4GMOPXQP2X72UB4
+# SHOONYA_VENDOR_CODE="FA106587_U"
+# SHOONYA_IMEI=abcd1234

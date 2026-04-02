@@ -1,0 +1,49 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "SmartAlgo Monitoring",
+    "tags": ["smartalgo", "prometheus"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "SmartAlgo Request Rate",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total{job=\"smartalgo\"}[1m])",
+            "legendFormat": "req/sec"
+          }
+        ],
+        "datasource": "Prometheus"
+      },
+      {
+        "type": "graph",
+        "title": "SmartAlgo Error Rate",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total{job=\"smartalgo\",status=~\"5..\"}[1m])",
+            "legendFormat": "errors/sec"
+          }
+        ],
+        "datasource": "Prometheus"
+      },
+      {
+        "type": "singlestat",
+        "title": "Broker Health",
+        "targets": [
+          {
+            "expr": "up{job=\"smartalgo\"}",
+            "legendFormat": "status"
+          }
+        ],
+        "datasource": "Prometheus",
+        "valueMappings": [
+          { "value": "1", "text": "Healthy" },
+          { "value": "0", "text": "Down" }
+        ]
+      }
+    ],
+    "schemaVersion": 27,
+    "version": 1
+  }
+}

@@ -1,0 +1,42 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Tests & Coverage
+tests/
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+logs/
+*.out
+*.err
+
+# Environments (Do NOT bake these into the image)
+.env
+*.swp
+*.swo
+*.bak
+*.tmp
+.venv/
+env/
+venv/
+ENV/
+
+# Git and IDEs
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Docker files (Context doesn't need its own instructions)
+Dockerfile
+docker-compose.override.yml
+.dockerignore

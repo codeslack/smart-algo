@@ -1,0 +1,97 @@
+# filename: D:\16102026\SmartAlgo\docker-compose.yml
+
+services:
+  # FIX: Windows Docker Socket Proxy (Reliable alpine/socat version)
+  docker-proxy:
+    image: alpine/socat
+    container_name: smartalgo_docker_proxy
+    command: ["tcp4-listen:2375,fork,reuseaddr", "tcp4:host.docker.internal:2375"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
+
+  db:
+    image: postgres:16
+    container_name: smartalgo_db
+    restart: always
+    environment:
+      POSTGRES_USER: laravue
+      POSTGRES_PASSWORD: laravue123
+      POSTGRES_DB: db_smartalgo_0001
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: smartalgo_redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartalgo_backend
+    restart: always
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - backend/.env
+    environment:
+      - POSTGRES_HOST=db
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.backend.rule=Host(`smart-algo.test`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.backend.entrypoints=websecure"
+      - "traefik.http.routers.backend.tls=true"
+      - "traefik.http.services.backend.loadbalancer.server.port=8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: prod
+    container_name: smartalgo_frontend
+    restart: always
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=Host(`smart-algo.test`)"
+      - "traefik.http.routers.frontend.entrypoints=websecure"
+      - "traefik.http.routers.frontend.tls=true"
+      - "traefik.http.services.frontend.loadbalancer.server.port=5173"
+
+  traefik:
+    image: traefik:v3.0
+    container_name: smartalgo_traefik
+    environment:
+      - DOCKER_API_VERSION=1.44  # Matches the newer Docker Desktop API      
+    depends_on:
+      - docker-proxy
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      # Points to the docker-proxy service defined above
+      - "--providers.docker.endpoint=tcp://docker-proxy:2375"
+      - "--providers.docker.exposedByDefault=false"
+      - "--providers.docker.httpClientTimeout=300s" 
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      # Redirection from HTTP to HTTPS
+      - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
+      # Certificate config
+      - "--providers.file.filename=/traefik/traefik.yml"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - ./traefik/traefik.yml:/traefik/traefik.yml:ro
+      - ./certs:/certs:ro
+
+volumes:
+  postgres_data:

@@ -1,0 +1,30 @@
+```
+└── 📁app
+    └── 📁broker
+        └── 📁angel
+            └── 📁streaming
+                ├── angel_adapter.py
+                ├── angel_websocket.py
+        └── 📁mock
+            └── 📁streaming
+                ├── mock_adapter.py
+                ├── mock_websocket.py
+        └── 📁shoonya
+            └── 📁streaming
+                ├── shoonya_adapter.py
+                ├── shoonya_websocket.py
+            ├── config.py
+    └── 📁utils
+        ├── logging.py
+    └── 📁websocket_proxy
+        ├── __init__.py
+        ├── app_integration.py
+        ├── base_adapter.py
+        ├── broker_factory.py
+        ├── connection_pool.py
+        ├── pooled_adapter_wrapper.py
+        ├── server.py
+    ├── __init__.py
+    ├── .gitignore
+    ├── main.py
+```

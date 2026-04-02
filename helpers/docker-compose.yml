@@ -1,0 +1,86 @@
+services:
+  db:
+    image: postgres:16
+    container_name: smartalgo_db
+    restart: always
+    env_file:
+      - backend/.env
+    environment:
+      - TZ=Asia/Kolkata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: smartalgo_redis
+    ports:
+      - "6379:6379"
+
+  alembic:
+    build: ./backend
+    container_name: smartalgo_alembic
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - backend/.env
+    environment:
+      - POSTGRES_HOST=db
+    volumes:
+      - ./backend:/app
+    command: >
+      python -m alembic upgrade head
+
+  backend:
+    build: ./backend
+    container_name: smartalgo_backend
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+      alembic:
+        condition: service_completed_successfully
+    healthcheck:
+      test: python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5        
+    env_file:
+      - backend/.env
+    environment:
+      - POSTGRES_HOST=db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    command: >
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build: ./frontend
+    container_name: smartalgo_frontend
+    env_file:
+      - ./frontend/.env
+
+  proxy:
+    image: nginx:alpine
+    container_name: smartalgo_proxy
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  postgres_data:

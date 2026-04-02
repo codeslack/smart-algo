@@ -1,0 +1,56 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "WebSocket Monitoring",
+    "tags": ["prometheus", "websocket", "monitoring"],
+    "timezone": "browser",
+    "schemaVersion": 36,
+    "version": 1,
+    "panels": [
+      {
+        "type": "graph",
+        "title": "Active WebSocket Clients per Broker",
+        "targets": [
+          {
+            "expr": "ws_clients",
+            "legendFormat": "{{broker}}"
+          }
+        ],
+        "id": 1
+      },
+      {
+        "type": "graph",
+        "title": "Subscribed Symbols per Broker",
+        "targets": [
+          {
+            "expr": "pool_symbols_total",
+            "legendFormat": "{{broker}}"
+          }
+        ],
+        "id": 2
+      },
+      {
+        "type": "graph",
+        "title": "HTTP Requests Total",
+        "targets": [
+          {
+            "expr": "http_requests_total",
+            "legendFormat": "{{method}} {{path}} {{status}}"
+          }
+        ],
+        "id": 3
+      },
+      {
+        "type": "heatmap",
+        "title": "Tick Latency Histogram",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, sum(rate(tick_latency_seconds_bucket[5m])) by (le))",
+            "legendFormat": "95th percentile"
+          }
+        ],
+        "id": 4
+      }
+    ]
+  }
+}

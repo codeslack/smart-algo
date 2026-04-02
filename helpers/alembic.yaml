@@ -1,0 +1,15 @@
+  alembic:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartalgo_alembic
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - backend/.env
+    environment:
+      - POSTGRES_HOST=db
+    volumes:
+      - ./backend:/app
+    command: alembic upgrade head

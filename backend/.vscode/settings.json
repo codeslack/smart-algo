@@ -1,0 +1,23 @@
+{
+  "editor.wordWrap": "on",
+  "draw.folder.structure.exclude": [
+    "__pycache__",
+    "**/__pycache__/",
+    "**/__pycache__",
+    "**/dist",
+    "**/*.log",
+    "**/*.tmp",
+    "**/.git",
+    "**/.github"
+  ],
+  "draw.folder.structure.style": "EmojiDashes",
+  "draw.folder.structure.allowRecursion": true,
+  "draw.folder.structure.respectGitignore": true,
+  "python-envs.pythonProjects": [
+    {
+      "path": ".",
+      "envManager": "ms-python.python:venv",
+      "packageManager": "ms-python.python:pip"
+    }
+  ]
+}
